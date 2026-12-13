@@ -342,7 +342,7 @@ export class MatchEngine {
 
   public start(): void {
     const stageTeam = getTeamById(this.config.stageTeamId);
-    nuAudio.startBgm(stageTeam.musicTrackIndex);
+    nuAudio.startBgm(this.config.mode === 'club_brawl' ? 10 : stageTeam.musicTrackIndex);
     nuAudio.setCrisisMode(false);
     nuAudio.playWhistle();
     this.addFloatingText(COURT.centerX, 390, 60, 'PLAY BALL!!', '#ffb703', 1.45);

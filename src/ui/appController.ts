@@ -201,7 +201,7 @@ export class AppController {
     this.getEl('btn-mode-brawl').addEventListener('click', () => {
       nuAudio.unlock();
       nuAudio.playSelect();
-      nuAudio.startBgm(2);
+      nuAudio.startBgm(10);
       this.activeMode = 'club_brawl';
       this.openSetupScreen();
     });
@@ -1299,6 +1299,7 @@ export class AppController {
 
   private handleMatchEnd(summary: MatchSummary): void {
     this.stopActiveMatch();
+    nuAudio.stopBgm();
 
     // Handle World Tour progression & team unlock
     if (
@@ -1330,12 +1331,15 @@ export class AppController {
       const survivor = summary.playerStats.find((s) => s.alive);
       banner.textContent = survivor ? `大亂鬥制霸：${survivor.name} ！！` : '大亂鬥平手！';
       sub.textContent = `比賽時間 ${summary.durationSeconds} 秒`;
+      nuAudio.playVictoryFanfare();
     } else if (summary.winnerSide === 'left') {
       banner.textContent = summary.worldTourCompleted ? '世界稱霸！熱血高校制霸天下！！' : 'VICTORY！！ 熱血獲勝！';
       sub.textContent = `我方存活 ${summary.leftAliveCount} 人・比賽時間 ${summary.durationSeconds} 秒`;
+      nuAudio.playVictoryFanfare();
     } else if (summary.winnerSide === 'right') {
       banner.textContent = 'DEFEAT... 飲恨敗北';
       sub.textContent = `對手存活 ${summary.rightAliveCount} 人・調整內外場站位再戰吧！`;
+      nuAudio.playDefeatJingle();
     } else {
       banner.textContent = 'TIME UP DRAW！旗鼓相當';
       sub.textContent = `雙方存活人數與總血量相同`;

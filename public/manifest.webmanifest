@@ -1,7 +1,7 @@
 {
-  "name": "熱血高校躲避球部：NU-METAL MOBILE",
+  "name": "熱血高校躲避球部：FC 經典重製版",
   "short_name": "熱血躲避球",
-  "description": "16-bit 像素風格熱血高校躲避球部手機觸控與 PWA 全螢幕重製版",
+  "description": "經典紅白機 FC《熱血高校ドッジボール部》風格 8-bit 原版配樂與 16-bit 像素手機觸控重製版",
   "start_url": "./index.html",
   "display": "fullscreen",
   "orientation": "any",

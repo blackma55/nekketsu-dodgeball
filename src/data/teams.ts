@@ -122,7 +122,7 @@ export const TEAMS: TeamDef[] = [
     pantsColor: '#1e3a8a',
     skinToneDefault: '#fbd3b6',
     motto: '霧都幻影球路，優雅而致命的紳士重擊。',
-    musicTrackIndex: 1,
+    musicTrackIndex: 2,
     stage: {
       id: 'stage_england',
       name: '倫敦・霧夜鐘樓草地',
@@ -161,7 +161,7 @@ export const TEAMS: TeamDef[] = [
     pantsColor: '#fffbeb',
     skinToneDefault: '#c6865c',
     motto: '不動如山的抗打防禦與梵天壓頂重擊！',
-    musicTrackIndex: 2,
+    musicTrackIndex: 3,
     stage: {
       id: 'stage_india',
       name: '泰姬瑪哈・烈日砂岩球場',
@@ -200,7 +200,7 @@ export const TEAMS: TeamDef[] = [
     pantsColor: '#0c4a6e',
     skinToneDefault: '#fde2cf',
     motto: '極光冰面打滑滑退！接住球也休想站穩！',
-    musicTrackIndex: 2,
+    musicTrackIndex: 4,
     stage: {
       id: 'stage_iceland',
       name: '冰島・極光冰原滑冰球場',
@@ -239,7 +239,7 @@ export const TEAMS: TeamDef[] = [
     pantsColor: '#14532d',
     skinToneDefault: '#f3c59c',
     motto: '天下武功唯快不破，分身太極化勁反殺！',
-    musicTrackIndex: 2,
+    musicTrackIndex: 5,
     stage: {
       id: 'stage_china',
       name: '長城燈籠・石板武館',
@@ -278,7 +278,7 @@ export const TEAMS: TeamDef[] = [
     pantsColor: '#1f2937',
     skinToneDefault: '#fae1cd',
     motto: '超高血量與二段噴射重砲的鋼鐵碾壓！',
-    musicTrackIndex: 2,
+    musicTrackIndex: 6,
     stage: {
       id: 'stage_polar',
       name: '北方要塞・雪夜紅場',
@@ -317,7 +317,7 @@ export const TEAMS: TeamDef[] = [
     pantsColor: '#14532d',
     skinToneDefault: '#7a4928',
     motto: '用鬼魅般的停頓變速球征服沼澤泥地！',
-    musicTrackIndex: 2,
+    musicTrackIndex: 7,
     stage: {
       id: 'stage_africa',
       name: '肯亞・熱帶莽原泥沼場',
@@ -356,7 +356,7 @@ export const TEAMS: TeamDef[] = [
     pantsColor: '#f8fafc',
     skinToneDefault: '#f1c29b',
     motto: '全能黃金陣容，以超音速電漿砲稱霸世界！',
-    musicTrackIndex: 2,
+    musicTrackIndex: 8,
     stage: {
       id: 'stage_usa',
       name: '紐約・摩天樓頂霓虹球場',
@@ -395,7 +395,7 @@ export const TEAMS: TeamDef[] = [
     pantsColor: '#09090b',
     skinToneDefault: '#475569',
     motto: '由歷代王牌暗影化誕生的最終噩夢軍團！',
-    musicTrackIndex: 3,
+    musicTrackIndex: 9,
     isHiddenBoss: true,
     stage: {
       id: 'stage_shadow',
