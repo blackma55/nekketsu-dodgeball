@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0c0e12" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="熱血躲避球" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>熱血高校躲避球部：NU-METAL MOBILE</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23e63946' stroke='%23090b0f' stroke-width='3'/%3E%3Cpath d='M8 10 Q16 16 24 10' fill='none' stroke='%23ffb703' stroke-width='2.5'/%3E%3C/svg%3E"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%230c0e12'/%3E%3Ccircle cx='90' cy='90' r='62' fill='%23e63946' stroke='%23ffb703' stroke-width='8'/%3E%3Cpath d='M44 64 Q90 96 136 64' fill='none' stroke='%23ffb703' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta
+      name="description"
+      content="經典熱血高校躲避球部 16-bit 像素風格重製版，支援手機雙拇指觸控搖桿、PWA 加入主畫面全螢幕遊玩，收錄 10 支代表隊、18 種必殺魔球與 Nu Metal 即時合成配樂。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-Dad2axOK.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DhB1GMRv.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- Top Utility Strip (Visible outside active match or compact in match) -->
+      <header id="global-topbar" class="topbar">
+        <div class="topbar-brand">
+          <span class="brand-tag">NEKKETSU DODGEBALL</span>
+          <span class="brand-sub">NU-METAL MOBILE</span>
+        </div>
+        <div class="topbar-actions">
+          <span id="topbar-track-label" class="track-label">♪ 01. DROP-D HOT BLOOD</span>
+          <button id="btn-topbar-next-track" class="btn-mini" type="button" title="切換 Nu Metal 曲目">
+            換曲
+          </button>
+          <button id="btn-topbar-mute" class="btn-mini" type="button">靜音：關</button>
+          <button id="btn-topbar-fullscreen" class="btn-mini" type="button">⛶ 全螢幕</button>
+          <button id="btn-topbar-pwa-help" class="btn-mini" type="button">📲 手機安裝</button>
+          <button id="btn-topbar-download" class="btn-mini btn-warn" type="button" title="下載免安裝單檔 HTML 到手機或電腦離線遊玩">
+            ⬇ 下載手機/本機版 (.html)
+          </button>
+        </div>
+      </header>
+
+      <!-- 1. MAIN TITLE SCREEN -->
+      <main id="screen-title" class="screen active">
+        <section class="hero-stage">
+          <div class="hero-copy">
+            <p class="hero-kicker">16-BIT PIXEL ACTION × DROP-D NU METAL</p>
+            <h1 class="hero-title">熱血高校躲避球部</h1>
+            <p class="hero-desc">
+              3 內場 × 3 外場經典陣型全面重鑄！抓準助跑 5～8 步與跳躍最高點微閃光，轟出 18 種招牌必殺魔球。冰原打滑、莽原泥沼、最後一人 Nu Metal 雙踏危機加速——用球轟飛全世界的強敵！
+            </p>
+            <div class="hero-controls-summary">
+              <span><strong>手機觸控：</strong>左搖桿推到底自動助跑，右拇指直覺投／跳／蹲（直拿掌機上下分割・橫拿全螢幕懸浮）</span>
+              <span><strong>電腦鍵盤：</strong>WASD / 方向鍵移動（Shift 助跑）・F/J 投接・G/K 傳蹲・H/L/空白 跳躍</span>
+              <span><strong>PWA 全螢幕：</strong>iOS Safari 點「分享 → 加入主畫面」／Android Chrome 點「安裝 App」即可獨立啟動</span>
+            </div>
+          </div>
+
+          <div class="mode-menu" aria-label="遊戲模式選單">
+            <button id="btn-mode-tour" class="menu-btn primary-action" type="button">
+              <span class="menu-btn-title">世界遠征巡迴賽</span>
+              <span class="menu-btn-sub">挑戰宿敵花園與世界 9 大強隊・解鎖全明星隊員</span>
+            </button>
+            <button id="btn-mode-free" class="menu-btn" type="button">
+              <span class="menu-btn-title">自由對抗賽 (1P / 2P / CPU)</span>
+              <span class="menu-btn-sub">支援同螢幕雙打與 10 座特色地形球場任選</span>
+            </button>
+            <button id="btn-mode-brawl" class="menu-btn" type="button">
+              <span class="menu-btn-title">社團無差別大亂鬥 (6人混戰)</span>
+              <span class="menu-btn-sub">無中線・無外場・最後存活者勝出！</span>
+            </button>
+            <div class="menu-row-split">
+              <button id="btn-open-allstar" class="menu-btn secondary-action" type="button">
+                <span class="menu-btn-title">全明星自組隊</span>
+                <span class="menu-btn-sub">混搭各國王牌 6 人陣容</span>
+              </button>
+              <button id="btn-open-settings" class="menu-btn secondary-action" type="button">
+                <span class="menu-btn-title">按鍵與 Nu Metal 音響</span>
+                <span class="menu-btn-sub">雙人鍵位 / 匯入自訂 MP3</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- 2. MODE SETUP / WORLD TOUR / TEAM SELECT SCREEN -->
+      <section id="screen-setup" class="screen">
+        <div class="panel-header">
+          <div>
+            <h2 id="setup-heading" class="panel-title">世界遠征巡迴賽</h2>
+            <p id="setup-subtitle" class="panel-desc">選擇挑戰關卡、代表隊伍與比賽規則</p>
+          </div>
+          <button id="btn-setup-back" class="btn-secondary" type="button">返回主選單</button>
+        </div>
+
+        <div id="setup-body" class="setup-body"></div>
+
+        <div class="panel-footer">
+          <div class="rule-controls">
+            <label class="field-group">
+              <span>AI 難度</span>
+              <select id="select-difficulty">
+                <option value="normal">普通（入門手感）</option>
+                <option value="hotblooded" selected>熱血（標準挑戰）</option>
+                <option value="hell">地獄（神級反應）</option>
+              </select>
+            </label>
+            <label class="field-group">
+              <span>比賽限時</span>
+              <select id="select-timelimit">
+                <option value="90">90 秒</option>
+                <option value="180" selected>180 秒</option>
+                <option value="0">無限制（分出勝負為止）</option>
+              </select>
+            </label>
+          </div>
+          <button id="btn-setup-next" class="btn-primary" type="button">進入戰術排陣與招式表 →</button>
+        </div>
+      </section>
+
+      <!-- 3. PRE-MATCH TACTICAL LINEUP & MOVE LIST SCREEN -->
+      <section id="screen-lineup" class="screen">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">賽前戰術排陣 ＆ 雙魔球招式表</h2>
+            <p id="lineup-subtitle" class="panel-desc">
+              點選兩名隊員即可自由對調「3 內場 / 3 外場」站位，並檢視必殺魔球與能力值
+            </p>
+          </div>
+          <button id="btn-lineup-back" class="btn-secondary" type="button">← 上一步</button>
+        </div>
+
+        <div class="lineup-workspace">
+          <div id="lineup-teams-col" class="lineup-teams-col"></div>
+          <aside id="lineup-inspector" class="lineup-inspector" aria-label="球員詳細資料與魔球說明"></aside>
+        </div>
+
+        <div class="panel-footer">
+          <div id="lineup-stage-pill" class="stage-summary"></div>
+          <button id="btn-start-match" class="btn-primary btn-launch" type="button">熱血開賽！！ PLAY BALL</button>
+        </div>
+      </section>
+
+      <!-- 4. ALL-STAR ROSTER BUILDER SCREEN -->
+      <section id="screen-allstar" class="screen">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">全明星夢幻隊編組 (ALL-STAR)</h2>
+            <p class="panel-desc">先點選上方想替換的夢幻隊席位，再從下方世界球員池挑選王牌！</p>
+          </div>
+          <div class="header-btn-group">
+            <button id="btn-unlock-all" class="btn-accent" type="button">一鍵解鎖全 60 名球員試玩</button>
+            <button id="btn-allstar-back" class="btn-secondary" type="button">儲存並返回</button>
+          </div>
+        </div>
+
+        <div class="allstar-layout">
+          <div id="allstar-current-slots" class="allstar-slots"></div>
+          <div id="allstar-pool" class="allstar-pool"></div>
+        </div>
+      </section>
+
+      <!-- 5. CONTROLS & NU METAL AUDIO SETTINGS SCREEN -->
+      <section id="screen-settings" class="screen">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">操作按鍵說明 ＆ NU METAL 音響室</h2>
+            <p class="panel-desc">支援單人雙鍵區、同機雙打、USB/藍牙手把及匯入本地 MP3 曲目</p>
+          </div>
+          <button id="btn-settings-back" class="btn-secondary" type="button">返回主選單</button>
+        </div>
+
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h3>鍵盤與手把操作配置</h3>
+            <table class="controls-table">
+              <thead>
+                <tr>
+                  <th>動作</th>
+                  <th>單人模式 (1P)</th>
+                  <th>雙人同機 1P</th>
+                  <th>雙人同機 2P</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>上下左右移動</td>
+                  <td>WASD 或 方向鍵</td>
+                  <td>W A S D</td>
+                  <td>↑ ↓ ← →</td>
+                </tr>
+                <tr>
+                  <td>助跑衝刺</td>
+                  <td>雙擊左/右 或 Shift</td>
+                  <td>雙擊 A/D 或 左Shift</td>
+                  <td>雙擊 ←/→ 或 右Shift/;</td>
+                </tr>
+                <tr>
+                  <td>投球 / 接球</td>
+                  <td>F / J / Z</td>
+                  <td>F</td>
+                  <td>J / Numpad 1</td>
+                </tr>
+                <tr>
+                  <td>傳球 / 蹲下閃避</td>
+                  <td>G / K / X</td>
+                  <td>G</td>
+                  <td>K / Numpad 2</td>
+                </tr>
+                <tr>
+                  <td>跳躍（或投+傳同按）</td>
+                  <td>H / L / 空白鍵</td>
+                  <td>H / 空白鍵</td>
+                  <td>L / Numpad 3</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="tips-box">
+              <strong>魔球必殺秘訣：</strong>
+              <ul>
+                <li><strong>地面魔球：</strong>助跑第 5～8 步看到角色周圍亮起<strong>金色閃光</strong>時按投球！</li>
+                <li><strong>空中魔球：</strong>助跑起跳至最高點亮起<strong>冰藍星芒</strong>時按投球！</li>
+                <li><strong>外場偷襲：</strong>傳球給敵方背後的「底線外場」，一樣能助跑或跳投施放魔球！</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h3>NU METAL 合成器與自訂音檔</h3>
+            <div class="audio-controls-stack">
+              <label class="range-field">
+                <span>背景音樂音量 (BGM)</span>
+                <input id="range-bgm-vol" type="range" min="0" max="100" value="55" />
+              </label>
+              <label class="range-field">
+                <span>打擊與魔球音效 (SFX)</span>
+                <input id="range-sfx-vol" type="range" min="0" max="100" value="78" />
+              </label>
+              <label class="select-field">
+                <span>選擇播放曲目</span>
+                <select id="select-bgm-track"></select>
+              </label>
+              <div class="custom-upload-box">
+                <p>想播自己電腦裡的 Nu Metal MP3 / OGG / WAV？點擊匯入即可在比賽中播放（剩最後一人時會自動加速變奏！）：</p>
+                <input id="input-custom-audio" type="file" accept="audio/*" multiple />
+                <p id="custom-audio-status" class="status-hint">目前使用內建即時合成 Drop-D 重金屬音軌</p>
+              </div>
+              <button id="btn-test-riff" class="btn-accent" type="button">試聽目前 Nu Metal 配樂</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. LIVE MATCH ARENA SCREEN -->
+      <section id="screen-match" class="screen match-screen">
+        <div class="match-hud-top">
+          <div id="hud-left-team" class="hud-team-box left"></div>
+          <div class="hud-center-box">
+            <div id="hud-stage-name" class="hud-stage-badge">熱血體育館</div>
+            <div id="hud-clock" class="hud-clock">180</div>
+            <div id="hud-crisis-badge" class="hud-crisis hidden">CRISIS!! BREAKDOWN</div>
+          </div>
+          <div id="hud-right-team" class="hud-team-box right"></div>
+        </div>
+
+        <div class="canvas-stage-wrap">
+          <canvas id="game-canvas" width="1280" height="720" tabindex="0"></canvas>
+
+          <!-- Pause / Move List Overlay -->
+          <div id="overlay-pause" class="modal-overlay hidden">
+            <div class="modal-card">
+              <h2>比賽暫停 PAUSE</h2>
+              <div id="pause-moves-content" class="pause-moves"></div>
+              <div class="modal-actions">
+                <button id="btn-pause-resume" class="btn-primary" type="button">繼續比賽</button>
+                <button id="btn-pause-restart" class="btn-secondary" type="button">重新開賽</button>
+                <button id="btn-pause-quit" class="btn-danger" type="button">結束返回選單</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="virtual-arcade-pad" class="virtual-arcade-pad" aria-label="手機雙拇指街機控制器">
+          <div id="mobile-joystick-zone" class="joystick-zone" aria-label="虛擬類比搖桿（推到底自動助跑）">
+            <div id="joystick-base" class="joystick-base">
+              <span class="joystick-hint">推到底助跑</span>
+              <div id="joystick-knob" class="joystick-knob"></div>
+            </div>
+          </div>
+          <div id="mobile-action-cluster" class="action-cluster" aria-label="街機動作鍵">
+            <button id="vbtn-autodash" class="arcade-pad-btn pad-dash" type="button">
+              <span class="pad-icon">⚡</span><span class="pad-txt">助跑</span>
+            </button>
+            <button id="vbtn-jump" data-vkey="jump" class="arcade-pad-btn pad-jump" type="button">
+              <span class="pad-icon">⏫</span><span class="pad-txt">跳躍</span>
+            </button>
+            <button id="vbtn-throw" data-vkey="throw" class="arcade-pad-btn pad-throw" type="button">
+              <span class="pad-icon">🔥</span><span class="pad-txt">投 / 接</span>
+            </button>
+            <button id="vbtn-pass" data-vkey="pass" class="arcade-pad-btn pad-pass" type="button">
+              <span class="pad-icon">🛡️</span><span class="pad-txt">傳 / 蹲</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="match-hud-bottom">
+          <div id="hud-active-hint" class="hud-hint-text">
+            操作中：國雄｜地面魔球：貫穿爆裂球｜空中魔球：壓縮核爆球
+          </div>
+          <div class="hud-quick-btns">
+            <button id="btn-hud-fullscreen" class="btn-mini" type="button" title="全螢幕模式">⛶</button>
+            <button id="btn-hud-vpad" class="btn-mini" type="button">虛擬按鍵：開</button>
+            <button id="btn-hud-track" class="btn-mini" type="button">換曲</button>
+            <button id="btn-hud-mute" class="btn-mini" type="button">靜音</button>
+            <button id="btn-hud-pause" class="btn-mini btn-warn" type="button">暫停 / 招式表 (ESC)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. POST-MATCH RESULT SCREEN -->
+      <section id="screen-result" class="screen">
+        <div class="result-container">
+          <div id="result-banner" class="result-banner">VICTORY!!</div>
+          <p id="result-sub" class="result-sub"></p>
+          <div id="result-unlock-alert" class="unlock-alert hidden"></div>
+          <div id="result-mvp-card" class="mvp-card"></div>
+          <div id="result-table-wrap" class="result-table-wrap"></div>
+          <div class="result-actions">
+            <button id="btn-result-next" class="btn-primary hidden" type="button">挑戰下一關 →</button>
+            <button id="btn-result-rematch" class="btn-accent" type="button">再戰一場</button>
+            <button id="btn-result-lineup" class="btn-secondary" type="button">調整排陣</button>
+            <button id="btn-result-home" class="btn-secondary" type="button">回到主選單</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PWA & Mobile Install Help Modal -->
+      <div id="overlay-pwa-help" class="modal-overlay fixed-modal hidden">
+        <div class="modal-card">
+          <h2>📲 手機遊玩 ＆ 加入主畫面</h2>
+          <div id="pwa-help-body" class="pause-moves">
+            <p><strong>直拿掌機模式：</strong>上方 16:9 球場＋下方雙拇指操作艙，手指完全不遮擋比賽畫面。</p>
+            <p><strong>橫拿全螢幕模式：</strong>旋轉手機即可自動切換半透明懸浮搖桿＋街機四鍵！</p>
+            <p><strong>iPhone (Safari)：</strong>點下方工具列「分享 ⬆」→ 選「加入主畫面」，即可無網址列全螢幕啟動。</p>
+            <p><strong>Android (Chrome)：</strong>點右上角「⋮」→ 選「安裝應用程式 / 加到主畫面」（支援震動回饋與全螢幕）。</p>
+            <p><strong>離線遊玩：</strong>也可直接點上方「⬇ 下載手機/本機版 (.html)」把單檔存進手機檔案，隨時雙擊離線開戰。</p>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-pwa-install-native" class="btn-accent hidden" type="button">立即安裝為手機 App</button>
+            <button id="btn-pwa-help-close" class="btn-primary" type="button">我知道了！</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
