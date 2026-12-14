@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nekketsu-dodgeball-pwa-v2';
+const CACHE_NAME = 'nekketsu-dodgeball-pwa-v3';
 const ASSETS = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {

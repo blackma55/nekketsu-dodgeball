@@ -12,6 +12,7 @@
 ## 下載到本機離線遊玩
 
 1. **免安裝單檔離線版（推薦！雙擊直接玩）**：
+   - 前往 [GitHub Releases 最新發行版 (v2.0.0)](https://github.com/blackma55/nekketsu-dodgeball/releases/latest) 直接一鍵下載 `nekketsu-dodgeball-mobile.html`、`nekketsu-dodgeball.html` 或完整原始碼 `nekketsu-dodgeball-source.zip`。
    - 直接下載倉庫根目錄的 `nekketsu-dodgeball-mobile.html`（或點 GitHub 右上角 `Code → Download ZIP` 解壓後開啟）。
    - 不需安裝 Node.js，在電腦或手機瀏覽器打開該 HTML 檔即可離線開戰。
 2. **本機開發模式**：

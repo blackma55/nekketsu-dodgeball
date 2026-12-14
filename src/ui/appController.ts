@@ -244,7 +244,7 @@ export class AppController {
     this.getEl('btn-topbar-download').addEventListener('click', async () => {
       nuAudio.playSelect();
       let htmlContent = '';
-      if (document.querySelector('script[src*="/src/main.ts"]')) {
+      if (!document.querySelector('meta[name="nekketsu-standalone"]')) {
         try {
           const resp = await fetch('./standalone.html');
           if (resp.ok) htmlContent = await resp.text();

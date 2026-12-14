@@ -10,6 +10,7 @@ const localTargets = [
   path.join(projectDir, 'nekketsu-dodgeball-mobile.html'),
   path.join(distDir, 'nekketsu-dodgeball-mobile.html'),
   path.join(distDir, 'nekketsu-dodgeball.html'),
+  path.join(distDir, 'standalone.html'),
   path.join(publicDir, 'standalone.html'),
 ];
 
